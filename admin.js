@@ -1,0 +1,18 @@
+const $=s=>document.querySelector(s);
+const defaults=[
+{id:"sb-001",name:"Essential Oversized Tee",category:"Men",price:2490,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-002",name:"Classic Linen Shirt",category:"Men",price:3990,tag:"NEW",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-003",name:"Minimal Everyday Hoodie",category:"Men",price:4590,tag:"",image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-004",name:"Relaxed Fit Trousers",category:"Women",price:4290,tag:"",image:"https://images.unsplash.com/photo-1506629905607-d9b297d7e6d8?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-005",name:"Everyday Tote",category:"Accessories",price:1890,tag:"",image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-006",name:"Modern Streetwear Set",category:"Women",price:5490,tag:"NEW",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-007",name:"Premium Cotton Polo",category:"Men",price:3290,tag:"",image:"https://images.unsplash.com/photo-1625910513413-5fc45e7d5f5f?auto=format&fit=crop&w=900&q=85"},
+{id:"sb-008",name:"Everyday Crossbody",category:"Accessories",price:2790,tag:"",image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85"}];
+const get=()=>{try{return JSON.parse(localStorage.getItem("sb_products"))||defaults}catch{return defaults}};
+const set=x=>localStorage.setItem("sb_products",JSON.stringify(x));
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){const ps=get();$("#productTotal").textContent=`(${ps.length})`;$("".trim()||"#adminList")&&($("#adminList").innerHTML=ps.map(p=>`<div class="admin-row"><img src="${esc(p.image)}" alt=""><div><strong>${esc(p.name)}</strong><p>${esc(p.category)} · PKR ${Number(p.price).toLocaleString("en-PK")}</p></div><button class="button" data-edit="${esc(p.id)}">EDIT</button><button class="danger" data-delete="${esc(p.id)}">DELETE</button></div>`).join("")||"<p>No products yet.</p>");}
+function clear(){ $("#productForm").reset();$("#productId").value="";$("#formTitle").textContent="Add a product";}
+$("#productForm").addEventListener("submit",e=>{e.preventDefault();const ps=get(),id=$("#productId").value||`sb-${Date.now()}`;const p={id,name:$("#name").value.trim(),price:Number($("#price").value),category:$("#category").value,tag:$("#tag").value.trim(),image:$("#image").value.trim(),description:$("#description").value.trim()};const i=ps.findIndex(x=>x.id===id);if(i>=0)ps[i]=p;else ps.unshift(p);set(ps);clear();render();});
+$("#adminList").addEventListener("click",e=>{const edit=e.target.closest("[data-edit]");const del=e.target.closest("[data-delete]");let ps=get();if(edit){const p=ps.find(x=>x.id===edit.dataset.edit);if(!p)return;["name","price","category","tag","image","description"].forEach(k=>{if($("#"+k))$("#"+k).value=p[k]??""});$("#productId").value=p.id;$("#formTitle").textContent="Edit product";window.scrollTo({top:0,behavior:"smooth"});}if(del&&confirm("Delete this product?")){set(ps.filter(x=>x.id!==del.dataset.delete));render();}});
+$("#resetForm").addEventListener("click",clear);render();

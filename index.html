@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="Discover the latest collection at Sheikh Bros. Modern essentials, timeless style.">
+  <title>Sheikh Bros — Wear Your Standard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">COMPLIMENTARY DELIVERY ON ORDERS OVER PKR 5,000</div>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="Sheikh Bros home">SHEIKH<span>BROS.</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#shop">SHOP ALL</a><a href="#shop" data-category-link="Men">MEN</a>
+      <a href="#shop" data-category-link="Women">WOMEN</a><a href="#story">OUR STORY</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button class="icon-btn bag-button" id="cartOpen" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="Search the collection…"><button id="searchClose" aria-label="Close search">×</button></div>
+  <nav class="mobile-nav" id="mobileNav"><a href="#shop">Shop all</a><a href="#shop" data-category-link="Men">Men</a><a href="#shop" data-category-link="Women">Women</a><a href="#story">Our story</a></nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow light">THE NEW SEASON · 2026</p>
+        <h1>Wear your<br><em>standard.</em></h1>
+        <p class="hero-sub">Considered pieces. Everyday confidence.<br>Style that speaks without saying a word.</p>
+        <a class="button button-light" href="#shop">EXPLORE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span>01 / 03</span><span>THE EVERYDAY EDIT</span></div>
+    </section>
+
+    <section class="benefits">
+      <div><span class="benefit-icon">✳</span><p>CURATED QUALITY</p></div>
+      <div><span class="benefit-icon">↗</span><p>MADE FOR EVERYDAY</p></div>
+      <div><span class="benefit-icon">◇</span><p>DELIVERED TO YOUR DOOR</p></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR FIT</p><h2>The collection<span>.</span></h2></div>
+        <p class="section-description">A fresh take on the pieces<br>you'll reach for every day.</p>
+      </div>
+      <div class="shop-toolbar">
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="All">ALL PIECES</button>
+          <button class="filter" data-category="Men">MEN</button>
+          <button class="filter" data-category="Women">WOMEN</button>
+          <button class="filter" data-category="Accessories">ACCESSORIES</button>
+        </div>
+        <label class="sort-label">SORT BY <select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest</option></select></label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>No pieces found. Try another search.</p>
+    </section>
+
+    <section class="editorial" id="story">
+      <div class="editorial-image"></div>
+      <div class="editorial-copy"><p class="eyebrow light">A LITTLE ABOUT US</p><h2>Good style.<br><em>No noise.</em></h2><p>Sheikh Bros is about thoughtful essentials, easy confidence and pieces that work hard in your wardrobe. Discover a collection made to move with you.</p><a href="#shop" class="text-link">SHOP THE COLLECTION <span>↗</span></a></div>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow">STAY IN THE LOOP</p><h2>Good things are<br>on the way.</h2><p>Follow our latest drops and updates.</p>
+      <a class="button button-dark" id="socialLink" href="#" target="_blank" rel="noreferrer">FOLLOW ON INSTAGRAM ↗</a>
+    </section>
+  </main>
+
+  <footer><a class="wordmark footer-mark" href="#">SHEIKH<span>BROS.</span></a><p>© <span id="year"></span> SHEIKH BROS. ALL RIGHTS RESERVED.</p><div><a href="#shop">SHOP</a><a href="mailto:hello@sheikhbros.com">CONTACT</a><a href="admin.html">ADMIN</a></div></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><h2>Your bag <span id="drawerCount">(0)</span></h2><button class="close-btn" id="cartClose" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">PKR 0</strong></div><p>Delivery charges are confirmed when you place your order.</p><button class="button button-dark full" id="checkoutBtn">ORDER VIA WHATSAPP ↗</button><small>Secure order confirmation directly with Sheikh Bros.</small></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
